@@ -1,3 +1,7 @@
+// React Page Component
+// What should the user see?
+// Shows a loading message, the application table, or an error.
+
 // Bu component, browser tarafında çalışabilen bir Client Component'tır.
 // Next.js App Router'da component'ler default olarak Server Component'tır.
 // 'use client' ekleyerek bu dosyanın client-side React özelliklerini kullanabileceğini söylüyoruz.
@@ -29,7 +33,7 @@ export default function SellerApplicationsPage() {
         const data = await getSellerApplications(); // Bu helper'ın arkasında GET /api/sellerApplications request'i bulunuyor.
         setApplications(data);
       } catch (error) {
-        setError("Seller applications could not be loaded.");
+        setError(error.message); // This displays the message from the helper function(getSellerApplications())
       } finally {
         // Ne olursa olsun finally çalışıyor çünkü request artık tamamlandı.
         setLoading(false);
