@@ -21,7 +21,9 @@ import { AppError } from "../errors/AppError";
  * This code snippet below converts application errors into consistent HTTP JSON responses.
  * 
  * Known operational errors expose their status code and message.
+ * It turns a service error such as 'Conflict Error' into an HTTP 409 response.
  * Unexpected errors return a generic 500 response.
+ * Keeping those responsibilities separate means the service can enforce the pending-only rule in a unit test without needing a browser, session, or an HTTP request.
  */
 
 export function handleApiError(error) {

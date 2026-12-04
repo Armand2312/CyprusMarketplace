@@ -9,23 +9,23 @@ const { auth } = NextAuth(authOptions);
 export async function POST(request, { params }) {
     /**
      * This rejection route uses 'await auth()' to read the session associated with the incoming request.
-     * With no session, it returns 401. 
+     * With no session, it returns '401'. 
      * With a signed-in user whose role isn't 'ADMIN', it returns '403'.
-     * This check belongs on the server because someone can call the API directly without clicking the button.
+     * This check belongs on the server because someone can call the API directly without clicking the button, via Postman, cURL and etc.
      */
     try {
         const session = await auth(); 
 
         if(!session?.user) { 
             return Response.json(
-                { error: { message: " Satıcılık başvurularını görebilmek için ilk önce giriş yapınız."} },
+                { error: { message: "You must login to see seller applications."} },
                 { status: 401 },
             );
         }
 
         if(session.user.role !== "ADMIN") {
             return Response.json(
-                { error: { message: "Satıcılık başvurularını sadece yöneticiler reddedebilir."} },
+                { error: { message: "Only admins can reject seller applications."} },
                 { status: 403 },
             );
         }
@@ -43,3 +43,5 @@ export async function POST(request, { params }) {
         return handleApiError(error);
     }
 }
+
+// When the application is rejected by the Admin user, the application becomes REJECTED and records the reason and review time.

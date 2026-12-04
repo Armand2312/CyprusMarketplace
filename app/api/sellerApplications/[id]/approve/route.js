@@ -1,5 +1,5 @@
 /* 
-The seller application approval flow goes tom the button to the API Route(this file) to the service,
+The seller application approval flow goes to the button to the API Route(this file) to the service,
 then back to the page with the saved application.
 */
 
@@ -22,14 +22,14 @@ export async function POST(_request, { params }) {
 
         if(!session?.user) { 
             return Response.json(
-                { error: { message: " Satıcılık başvurularını görebilmek için ilk önce giriş yapınız."} },
+                { error: { message: "You must login to see seller applications."} },
                 { status: 401 },
             );
         }
 
         if(session.user.role !== "ADMIN") {
             return Response.json(
-                { error: { message: "Satıcılık başvurularını sadece yöneticiler onaylayabilir."} },
+                { error: { message: "Only admins can approve seller applications."} },
                 { status: 403 },
             );
         }
@@ -47,3 +47,6 @@ export async function POST(_request, { params }) {
         return handleApiError(error);
     }
 }
+
+// When the decision is approved by the admin user, the applicant becomes a SELLER, and a store is created.
+// These writes happen in one transaction(atomicity).
