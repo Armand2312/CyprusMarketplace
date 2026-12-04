@@ -2,7 +2,7 @@ import { prisma } from "@/lib/prisma";
 
 export async function GET() {
     try {
-        const store = await prisma.product.findMany({
+        const store = await prisma.store.findMany({
             orderBy: {
                 createdAt: "desc",
             }
